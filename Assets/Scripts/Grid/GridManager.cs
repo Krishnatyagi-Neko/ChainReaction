@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System;
 
 public class GridManager : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class GridManager : MonoBehaviour
     [SerializeField] private float cellSize = 0.85f;
     [SerializeField] private float spacing = 0.08f;
 
+    public event Action<GridCell> CellSelected;
 
     private GridCell[,] cells;
 
@@ -76,12 +78,7 @@ public class GridManager : MonoBehaviour
 
         if (cell != null)
         {
-            cell.OnSelected();
-
-            int criticalMass =
-                GetCriticalMass(cell.X, cell.Y);
-
-            Debug.Log($"Critical Mass: {criticalMass}");
+            CellSelected?.Invoke(cell);
         }
     }
 

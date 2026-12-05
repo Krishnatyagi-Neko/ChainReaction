@@ -152,3 +152,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7eda31731e4530640a316a53eb74217b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridCell
+  orbPrefab: {fileID: 4200429086550107774, guid: b51d274bcf836484d95319ab2bdb8929, type: 3}

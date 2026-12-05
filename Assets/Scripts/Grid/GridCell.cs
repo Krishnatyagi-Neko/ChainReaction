@@ -1,6 +1,7 @@
 
 using System.Collections.Generic;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class GridCell : MonoBehaviour
 {
@@ -26,42 +27,43 @@ public class GridCell : MonoBehaviour
         gameObject.name = $"Cell_{x}_{y}";
     }
 
+    
     public bool AddOrb(int playerId, Color playerColor)
     {
-        // Cannot place an orb in another player's cell.
+        // Reject placement in an opponent's cell.
         if (OwnerId != -1 && OwnerId != playerId)
             return false;
 
-        // Claim an empty cell.
+        if (orbPrefab == null)
+        {
+            Debug.LogError("Orb Prefab is missing!");
+            return false;
+        }
+
+        // Claim the cell.
         OwnerId = playerId;
 
+        // Update gameplay data.
         OrbCount++;
 
+        // Create the visual representation.
         CreateOrbVisual(playerColor);
 
+        // Arrange the orbs.
         ArrangeOrbs();
 
         return true;
     }
 
+
     private void CreateOrbVisual(Color color)
     {
-        if (orbPrefab == null)
-        {
-            Debug.LogError("Orb Prefab is missing!");
-            return;
-        }
-
-        GameObject orb = Instantiate(
-            orbPrefab,
-            transform
-        );
+        GameObject orb = Instantiate(orbPrefab, transform);
 
         orb.transform.localPosition = Vector3.zero;
-        orb.transform.localScale = Vector3.one;
+        orb.transform.localScale = orbPrefab.transform.localScale;
 
-        SpriteRenderer sprite =
-            orb.GetComponent<SpriteRenderer>();
+        SpriteRenderer sprite = orb.GetComponent<SpriteRenderer>();
 
         if (sprite != null)
             sprite.color = color;
@@ -71,9 +73,9 @@ public class GridCell : MonoBehaviour
 
     private void ArrangeOrbs()
     {
-        int visualCount = orbVisuals.Count;
+        int count = orbVisuals.Count;
 
-        if (visualCount == 0)
+        if (count == 0)
             return;
 
         float offset = 0.18f;
@@ -81,19 +83,14 @@ public class GridCell : MonoBehaviour
         Vector3[] positions =
         {
             Vector3.zero,
-
             new Vector3(-offset, 0, 0),
-
             new Vector3(offset, 0, 0),
-
             new Vector3(0, offset, 0),
-
             new Vector3(0, -offset, 0)
         };
 
-        for (int i = 0; i < visualCount; i++)
+        for (int i = 0; i < count; i++)
         {
-            // Four-position layout, repeated if necessary.
             orbVisuals[i].localPosition =
                 positions[i % positions.Length];
         }
