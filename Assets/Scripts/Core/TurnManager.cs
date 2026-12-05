@@ -28,8 +28,6 @@ public class TurnManager : MonoBehaviour
             currentPlayerIndex = 0;
         }
 
-        Debug.Log(
-            $"Player {currentPlayerIndex + 1}'s turn"
-        );
+        Debug.Log($"Player {currentPlayerIndex + 1}'s turn");
     }
 }
